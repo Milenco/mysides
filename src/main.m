@@ -6,8 +6,12 @@
 //   com.apple.LSSharedFileList.TemplateSystemSelector
 
 #import <Foundation/Foundation.h>
+
+// For macOS 10.15+ compatibility, we need to use the correct framework
+// LSSharedFileList API is available in CoreServices framework
 #import <CoreServices/CoreServices.h>
 
+// Forward declarations for private APIs
 extern CFTypeRef LSSharedFileListItemCopyAliasData(LSSharedFileListItemRef inItem);
 extern int _IconRefIsTemplate(IconRef iconRef);
 
