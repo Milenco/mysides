@@ -4,9 +4,15 @@ A simple CLI tool for Finder sidebar modification.
 
 **NOTE**: I clobbered this together with very little experience in C/CoreFoundation, as a result the code may be horrible.
 
-**NOTE*: Using Versions 10.11 El Capitan or 10.12 Sierra, you can also use `sfltool` to achieve similar things. _These options were removed in 10.13 High Sierra onwards [*][1013-regression]._ Example:
+**NOTE**: Using Versions 10.11 El Capitan or 10.12 Sierra, you can also use `sfltool` to achieve similar things. _These options were removed in 10.13 High Sierra onwards [*][1013-regression]._ Example:
 
     $ sfltool add-item com.apple.LSSharedFileList.FavoriteItems file:///Path/To/Sidebar/Folder
+
+## Compatibility ##
+
+- **macOS 10.15 Catalina** and later (including macOS 14 Sonoma)
+- **Apple Silicon (ARM64)** and Intel (x86_64) architectures supported
+- Built as universal binary by default
 
 ## Usage ##
 
@@ -25,6 +31,24 @@ Insert a new item at the start of the list:
 Remove the item (by name):
 
     mysides remove example
+
+## Building ##
+
+To build for macOS 10.15+ with both Intel and Apple Silicon support:
+
+    make build
+
+To build for Intel only:
+
+    make build-intel
+
+To build for Apple Silicon only:
+
+    make build-arm64
+
+To build a universal binary:
+
+    make universal
 
 ## Credits ##
 
